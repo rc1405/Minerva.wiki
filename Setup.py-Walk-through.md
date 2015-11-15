@@ -63,17 +63,35 @@ Enter hostname for webserver: <br />
 <hr>
 Enter IP Address to bind to: <br />
 Enter Port for webserver to run on: [443]<br />
+**_Enter the IP Address and port for the webserver.  The default port is 443 if no option is specified_**<br />
+<hr>
 Enter number of threads to respond to web requests: [8]<br />
+**_Enter the number of threads or hit enter to accept the default of 8.  These are the threads that will be assigned to cherrypy to process web requests.  Also keep in mind that pcap request will tie up one of these threads until a response is received back._**<br />
+<hr>
 Enter full path of webcertificate to use (Will create one if none exists) [/var/lib/minerva/webserver/server.pem]<br />
+**_Enter the full of existing certificate, or location to store self created one.  Press enter to accept the default of /var/lib/minerva/webserver/server.pem_**<br />
+<hr>
 Enter # of logon attempts before user is locked out: [3]<br />
+**_Enter the number of times a user can attempt to log in before being locked out.  Note that there are currently no command line utilities to reset a password should the only user get locked out after installation.  So choose that password carefully_**<br />
+<hr>
 Enter minimum length for user passwords: [8]<br />
-Enter # of days a password is valid before needed to be changed: [90] 999999999<br />
+**_Enter the minimum number of characters a user needs to have in their password_**<br />
+<hr>
+Enter # of days a password is valid before needed to be changed: [90] <br />
+**_Enter the number of days before a user needs to change their password.  After the password is expired the users will only be able to log into change their password until it is reset_**<br />
+<hr>
 Enter # of seconds to wait on a pcap request: [300]<br />
+**_Enter the number of seconds to wait on a PCAP request from a sensor.  This will hold up one of the cherrypy threads until completed or timed out_**<br />
+<hr>
 Enter # of results to show in the console at a time: [5000] (15000 max)<br />
-Enter minimum # of lower case letters in a password: [2] 0<br />
-Enter minimum # of upper case letters in a password: [2] 0<br />
-Enter minimum # of numbers in a password: [2] 0<br />
-Enter minimum # of special characters in a password: [2] 0<br />
+**_Enter the total number of events to return at once or press enter to accept the default of 5000.  This event count applies to everything that is pulled from the database.  Alert, flow, users, sensors, etc.  A max of 15000 is hard coded_**<br />
+<hr>
+Enter minimum # of lower case letters in a password: [2] <br />
+Enter minimum # of upper case letters in a password: [2] <br />
+Enter minimum # of numbers in a password: [2] <br />
+Enter minimum # of special characters in a password: [2] <br />
+**_The above questions are relating to password strength requirements.  Choose the minimum amount in each category that users must have._**<br />
+<hr>
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
 \*              Setting up the event receiver             \*<br />
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
@@ -82,16 +100,30 @@ Enter minimum # of special characters in a password: [2] 0<br />
 \*   This is the combination that will be required for    \*<br />
 \*   setting up Agent Forwarders.                         \*<br />
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
-Enter IP Address to listen on: 172.31.17.40<br />
-Enter port to listen on: 10008<br />
-Do you want to add more ports? [y/n] n<br />
-How many threads do you want to process events? 4<br />
-Do you want to add another IP? [y/n] n<br />
+Enter IP Address to listen on: <br />
+Enter port to listen on: <br />
+Do you want to add more ports? [y/n] <br />
+**_Enter the IP address and port that the event receiver will listen for events on.  There can be multiple ports per IP address, and multiple IP addresses that have a process bound to so there is no default to select.  Remember these combinations when configuring the Agent Forwarders.  This information is what will be used as the destination_**<br />
+<hr>
+How many threads do you want to process events? <br />
+**_Enter the number of threads to process events.  This process will receive and format the events to be passed onto the insertion threads_**<br />
+<hr>
+Do you want to add another IP? [y/n] <br />
+**_Enter Y if you would like to add more IP addresses to bind to when listening for events_**<br />
+<hr>
 Enter number of seconds to timeout on a single receive thread: [20]<br />
+**_Enter the number of seconds you want a process to receive events for in a given session_**<br />
+<hr>
 Enter number of processes you want to insert alerts: [4]<br />
+**_Enter the number of threads that will be inserting events into the database.  The events sort and insert into the appropriate collection_**<br />
+<hr>
 Enter max number of events to insert at a time: [500]<br />
 Enter max seconds to wait before inserting events: [20]<br />
+**_Enter the number of events to insert at a time and the number of seconds to wait before inserting events.  If the max number of events is reached, they will be inserted before the time window._**<br />
+<hr>
 Enter full path of certificate to use (will create in this lcoation if it doenst exist): [/var/lib/minerva/receiver/server.pem]<br />
+**_Enter the path of a externally created certificate, or a new certificate location.  If the certificate does not exist then one will be created once the process is started_**<br />
+<hr>
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
 \*  The next IP/port will be used to process pcap requests \*<br />
 \*    from the webserver.  This will only be used for      \*<br />
@@ -143,4 +175,3 @@ Enter complete path of temp storage for pcap requests: /tmp/<br />
 Enter ip address to listen for requests on: 172.31.17.40<br />
 Enter port to listen for requests on: [10010]<br />
 Enter number of threads to process requests: [4]<br />
-
