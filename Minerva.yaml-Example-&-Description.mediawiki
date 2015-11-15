@@ -1,16 +1,16 @@
 Webserver:
   db:
-    url: 127.0.0.1                                              # IP address to connect to the db
-    port: 27017                                                 # The port of the db 
-    useAuth: False                                              # Use Authentication? 
-    AuthType:                                                   # If auth isn't used then this is blank.  PW and
-                                                                #     X509 Supported
-    username:                                                   # Username (And CN in X509 in cert auth)
-    password:                                                   # Password 
-    PW_Mechanism:                                               # Mongodb Password Mechanism.  SCRAM-SHA-1 Or 
-                                                                #     MONGODB-CR
-    auth_cert:                                                  # Path to authentication Certificate
-    auth_ca:                                                    # Path to CA_CERTS files
+    url: 127.0.0.1                    # IP address to connect to the db
+    port: 27017                       # The port of the db 
+    useAuth: False                    # Use Authentication? 
+    AuthType:                         # If auth isn't used then this is blank.  PW and
+                                      #     X509 Supported
+    username:                         # Username (And CN in X509 in cert auth)
+    password:                         # Password 
+    PW_Mechanism:                     # Mongodb Password Mechanism.  SCRAM-SHA-1 Or 
+                                      #     MONGODB-CR
+    auth_cert:                        # Path to authentication Certificate
+    auth_ca:                          # Path to CA_CERTS files
     SESSION_KEY: "e408f28e17f84685b5546c68a470935f"             # Salt used in the process to keep track of sessions
   web:
     hostname: minerva                                           # Hostname of Webserver
