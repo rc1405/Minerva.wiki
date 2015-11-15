@@ -13,34 +13,55 @@
 \*    6. Database Only                                    \*<br />
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
 \*><br />
-
+**_Choose an installation Option.  The complete installation includes 3 parts, Webserver, receiver and agent.  The above options are combinations of the three_**<br /><br />
+<hr>
 Enter installation Directory: [/opt/minerva]<br />
+**_Choose an installation Directory.  /opt/minerva is the default location, hit enter to accept.  The installation will check to see if a previous installation exists, which you will have the option to replace or start over._**
 <br />
+<hr>
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
 \* Only use if you have an already configured minerva database in mongodb \*<br />
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
-Connect to existing minerva database? [y/n] n<br />
+Connect to existing minerva database? [y/n] <br />
+**_This option will allow you to connect to a database that is already setup.  This should only be used in a case where more receivers or webservers are added.  All other cases select n here_**<br /><br />
+<hr>
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
 \*               Setting up the Database                  \*<br />
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
 Please enter database ip: [127.0.0.1]<br />
 Please enter database port: [27017]<br />
+**_Enter the IP and port information on how to connect to the database_**<br />
+<hr>
 \*\*\*\*IF AUTHENTICATION METHOD IS CHOSEN, IT MUST BE SETUP PRIOR TO RUNNING SETUP\*\*\*\*\*<br />
 Use db authentication? Y/N [N]<br />
+**_If Authentication is desired, it must be setup prior to running the setup.  The database name that is being used is minerva.  Refer to https://docs.mongodb.org/manual/core/authentication/ for more details.  Current methods supported are Password and Certificate Authentication_**<br />
+<hr>
 Database already exists, do you want to keep it? [N]<br />
-Enter number of days to keep alerts: 90<br />
-Enter number of days to keep flow data: 90<br />
+**_This question only appears if N is selected at the question "Connect to existing minerva database? [y/n]".  Selecting N will drop the database so use with caution.  Y to this question differs than the previous one in that it will drop and recreate indexes as the indexes may change between different releases_**<br />
+<hr>
+Enter number of days to keep alerts: <br />
+**_The number of days to keep alerts before they are expired from the collection.  There is not currently a built in way to archive the events before they are expired_**<br />
+<hr>
+Enter number of days to keep flow data: <br />
+**_Similar to the question above, this one determines when flow data will be expired from the collection.  As with alerts, there is no built in method to archive before they are expired at this time._**<br />
+<hr>
 Enter number of minutes until each console session times out: 10<br />
-Enter username of admin user to create: admin<br />
+**_Enter the number of minutes a session can be inactive before it is expired.  Session Tracking is accomplished in two ways.  One is through cherrypy's native session tracking.  The second is that there is a collection that stores the session and username to be referenced when adding comments and also for permissions.  This collection expires on the same frequency as cherrypy_**<br />
+<hr>
+Enter username of admin user to create: <br />
 Enter password:<br />
 Password:<br />
 Re-enter password:<br />
 Password:<br />
+**_A user will be added under a few conditions.  First is all fresh installs will be prompted to add a user.  The second condition is if the option is selected to utilize an existing db.  The third is when connecting to an existing db and conditions to accept a previous user no longer applies.  Such as if the encryption or storing mechanism for passwords have changed. \*\*Note that there is no password requirements for this initial password since they have yet to be defined._**<br />
+<hr>
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
 \*               Setting up the web server                \*<br />
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
-Enter hostname for webserver: minerva<br />
-Enter IP Address to bind to: 172.31.17.40<br />
+Enter hostname for webserver: <br />
+**_Enter the desired hostname for the webserver.  This is what will show up in the certificate if one is not created externally._**<br />
+<hr>
+Enter IP Address to bind to: <br />
 Enter Port for webserver to run on: [443]<br />
 Enter number of threads to respond to web requests: [8]<br />
 Enter full path of webcertificate to use (Will create one if none exists) [/var/lib/minerva/webserver/server.pem]<br />
