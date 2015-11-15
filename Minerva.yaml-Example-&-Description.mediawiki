@@ -1,0 +1,90 @@
+Webserver:
+  db:
+    url: 127.0.0.1                                              # IP address to connect to the db
+    port: 27017                                                 # The port of the db 
+    useAuth: False                                              # Use Authentication? 
+    AuthType:                                                   # If auth isn't used then this is blank.  PW and
+                                                                #     X509 Supported
+    username:                                                   # Username (And CN in X509 in cert auth)
+    password:                                                   # Password 
+    PW_Mechanism:                                               # Mongodb Password Mechanism.  SCRAM-SHA-1 Or 
+                                                                #     MONGODB-CR
+    auth_cert:                                                  # Path to authentication Certificate
+    auth_ca:                                                    # Path to CA_CERTS files
+    SESSION_KEY: "e408f28e17f84685b5546c68a470935f"             # Salt used in the process to keep track of sessions
+  web:
+    hostname: minerva                                           # Hostname of Webserver
+    bindIp: 172.31.17.40                                        # IP Address it will bind to
+    port: 443                                                   # Port
+    threads: 8                                                  # Number of threads to process web requests
+    pcap_timeout: 300                                           # Number of seconds to wait for PCAP
+    certs:
+      webserver_cert: /var/lib/minerva/webserver/server.pem     # Location of Server Cert
+      webserver_key: /var/lib/minerva/webserver/private.pem     # Location of Server Private Key
+    session_timeout: 10                                         # Minutes of inactivity until a user is logged out
+    password_requirements:   
+      password_tries: 3                                         # Number of fail login attempts before the 
+                                                                #      user is locked out
+      password_min_length: 8                                    # Minimum length of the password
+      password_max_age: 90                                      # Number of days a password is valid before it
+                                                                #      needs to be changed     
+      lower_count: 2                                            # Min number of lowercase letters needed in a PW
+      upper_count: 2                                            # Min number of uppercase letters needed in a PW
+      digit_count: 2                                            # Min number of number that are needed in a PW
+      special_count: 2                                          # Min number of special characters needed in a PW
+  events:
+    maxResults: 5000                                            # Max number of events returned from the db.
+                                                                #  Applies to everything. Alerts, flow, users, etc
+    max_age: 90                                                 # Days before events are expired from the db
+    flow_max_age: 90                                            # Days before events are expired from the db
+
+Event_Receiver:
+  listen_ip:                                                    # **The below block is needed to setup agents**
+    172.31.17.40:                                               # IP Address that will receive Events
+         ports:
+             - 10008                                            # Ports to receive events on
+         receive_threads: 4                                     # Threads per port to process events
+  listener_timeout: 20                                          # Seconds before terminating an inactive session
+  insertion_threads: 4                                          # Threads to process inserting events into the DB
+  insertion_batch: 500                                          # Number of events to insert at a time
+  insertion_wait: 20                                            # Seconds to wait before inserting if max is not
+                                                                #    reached
+  certs:
+    server_cert: /var/lib/minerva/receiver/server.pem           # Receiver Cert
+    private_key: /var/lib/minerva/receiver/private.pem          # Receiver Private key
+  PCAP:
+    ip: 172.31.17.40                                            # Ip Address to listen for PCAP requests.  Most 
+                                                                #     like the same as a listen_ip
+    port: 10009                                                 # Port to listen for PCAP requests on
+    threads: 4                                                  # Number of PCAP Requests to process at a time
+    timeout: 300                                                # Seconds to wait on a sensor for PCAP
+
+Agent_forwarder:
+  sensor_name: sensor                                           # Name of the sensor. 
+  client_cert: /var/lib/minerva/agent/agent.pem                 # Path to Agent certification
+  client_private: /var/lib/minerva/agent/private.pem            # Path to Agent private Key
+  logfiles:
+    /var/log/suricata/eve.json:                                 # Path to log file to send to the receiver
+      type: suricata_eve                                        # Log type
+      position_file: /var/log/suricata/eve.pos                  # Full path of where to keep its position file
+  target_addr:
+    server_cert: /var/lib/minerva/agent/server.pem              # Full path on where to store the receiver's cert
+    destination: 172.31.17.40                                   # Ip Address of Receiver.  See listen_ip above
+    port: 10008                                                 # Port of the Receiver.  See listen_ip above
+    send_batch: 500                                             # Max number of events to send at once
+    send_wait: 10                                               # Seconds to wait until sending events if max is
+                                                                #    not reached
+  pcap:
+    max_packets: 10000                                          # Maximum number of packets to return per request
+    max_size: 20                                                # Max file size in mb to return per request
+    max_files: 10                                               # Max files to search through at a time
+    thres_time: 300                                             # Timeframe after event to search through.  Only 
+                                                                #   valid on alert PCAP requests
+    prefix:                                                     # Prefix if any to PCAP Files
+    suffix: .pcap                                               # suffix of PCAP files
+    pcap_directory: /opt/pcap                                   # Base directory of where PCAP is stored
+    temp_directory: /tmp/                                       # Directory to stop temp files for PCAP carving
+  listener:
+    ip: 172.31.17.40                                            # Sensor IP Address to listen for PCAP requests
+    port: 10010                                                 # Sensor Port to listen for PCAP requests
+    threads: 4                                                  # Number of requests to process at a given time
