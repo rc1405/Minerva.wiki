@@ -129,49 +129,86 @@ Enter full path of certificate to use (will create in this lcoation if it doenst
 \*    from the webserver.  This will only be used for      \*<br />
 \*    webserver communications                             \*<br />
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
-Enter IP Address to listen for pcap requests from the webserver: 172.31.17.40<br />
+Enter IP Address to listen for pcap requests from the webserver: <br />
 Enter Port of Receiver to list for pcap requests for: [10009]<br />
+**_Enter the IP Address and port to listen for PCAP Requests on.  The default port is 10009.  This socket will receive PCAP requests from the webserver.py process and then request the appropriate sensor for the information_**<br />
+<hr>
 Enter number of threads to process pcap requests: [4]<br />
+**_Enter the number of threads to process PCAP requests.  The default is set to 4, hit enter to select it.  This means four concurrent pcap requests will be carved and sent back at a given time_**<br />
+<hr>
 Enter number of seconds to wait for a pcap request, Should be the same as webserver value: [300]<br />
+**_Enter the number of seconds to process a PCAP Request.  Once this threshold is reached, the sensor will send back what it has been able to find_**<br />
+<hr>
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
 \*                  Setting up the agent                  \*<br />
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
+<hr>
 Enter name of sensor: sensor<br />
+**_Enter the name of the sensor.  This is what it will show up in the console as_**<br />
+<hr>
 Enter full pathname of sensor certificate (One will be created if it doesn't exist): [/var/lib/minerva/agent/agent.pem]<br />
-Enter full pathname of log file to send in: /var/log/minerva/minerva.log<br />
-File /var/log/minerva/minerva.log does not exist, add it anyways? [y/n] n<br />
-Enter full pathname of log file to send in: /var/log/suricata/eve.json<br />
-File /var/log/suricata/eve.json does not exist, add it anyways? [y/n] y<br />
-Enter alert type of log file: (suricata_eve,  snort_alert): suricata_eve<br />
+**_Enter the path name of the agent certificate to be stored or hit enter to select the default /var/lib/minerva/agent/agent.pem.  I do not recommend using an externally generated cert for this_**<br />
+<hr>
+Enter full pathname of log file to send in: <br />
+**_Enter the name of a log file to tail and send in events.  This will be the suricata EVE log or snort fast log format_**<br />
+<hr>
+Enter alert type of log file: (suricata_eve,  snort_alert): <br />
+**_Enter the log type.  suricata_eve for Suricata's EVE log or snort_alert for Snort/suricata fast log format_**<br />
+<hr>
 Enter full pathname of position file:<br />
-No Position file entered<br />
-Enter full pathname of position file: /var/log/suricata/eve.pos<br />
-Do you want to add more log files? [y/n] n<br />
+**_Enter the full name of the position file to use.  This is just a file where the tailing process will keep track of its position.  Something along the lines of /tmp/eve.pos would suffice_**<br />
+<hr>
+Do you want to add more log files? [y/n] <br />
+**_Enter y if you would like to add more files to watch.  Can additional EVE or fast logs_**<br />
+<hr>
 Enter full pathname of where to save server cert: [/var/lib/minerva/agent/server.pem]<br />
+**_Enter the full name of where to store the server cert.  This is where the agent will store the configured Receiver's certificate.  If the receiver's certificate is changed then this file will need to be deleted_**<br />
+<hr>
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
 \* The Receiver IP And Port is where events will be forwarded to \*<br />
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
-Enter IP address of receiver to send to: 172.31.17.40<br />
-Enter destination port to send to: 10008<br />
+Enter IP address of receiver to send to: <br />
+Enter destination port to send to: <br />
+**_This is where you enter the IP and Port configuration that you entered under the Receiver's Listen IP settings.  This is where the agent will try to send its events.  This is also the only location that it will process PCAP requests for_**<br />
+<hr>
 Enter max # of events to send at once: [500]<br />
 Enter max # of seconds to wait to send events (Will send earlier if max events is reached): [10]<br />
+**_Enter the max number of events to send and the wait time or accept the defaults by hitting enter.  Like previously mentioned, the agent will send in events as soon as it has 500 or if it has events and 10 seconds has passed since the list batch_**<br />
+<hr>
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
 \*          Configuring Agent PCAP Requests               \*<br />
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
 Enter max # of packets to return per request: [10000]<br />
+**_Enter the maximum number of packets to carve per request.  Once the max is reached, the agent will return what it has already collected_**<br />
+<hr>
 Enter Max size(mb) of pcap files to return per reqeust: [20]<br />
+**_Enter the number in Mb of the max size of a pcap file to return.  Once the size limit is reached, the agent will return what it has already captured_**<br />
+<hr>
 Enter Max # of pcap files to search through per request: [10]<br />
+**_Enter the maximum number of files to search through for a given event.  Hit enter to accept 10 as the default._**<br />
+<hr>
 Enter max time in seconds past an event to grab packets for: [300]<br />
+**_Enter the max time past a given event that the agent will attempt to grab PCAP for.  This only apply to requests for Alerts.  Request based on netflow will start and finish with the session_**<br />
+<hr>
 Enter prefix for pcap files: []<br />
+**_Enter the prefix for the pcap files.  The process expects the epoch time to be within the filename.  Enter here what comes before it, or hit enter if there is no prefix_**<br />
+<hr>
 Enter suffix for pcap files: [.pcap]<br />
-Enter complete path to base directory for pcap files: /opt/pcap<br />
-Pcap directory does not exist<br />
-Do you want to configure anyways? [y/n] y<br />
-Enter complete path of temp storage for pcap requests: /tmp/<br />
+**_Enter the suffix for pcap files or hit enter to accept .pcap as the suffix after the epoch time._**<br />
+<hr>
+Enter complete path to base directory for pcap files: <br />
+**_Enter the base directory of where to find pcap.  If pcap is stored in Days, minutes or hours, input closest parent directory.  For example, if I had pcap stored in the format of /opt/pcap/YYYY-DD-MM I would input /opt/pcap_**<br />
+<hr>
+Enter complete path of temp storage for pcap requests: <br />
+**_Enter the directory of where to store temporary files while requests are being processed.  If the folder doesn't exist, setup will try to create it_**<br />
+<hr>
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
 \*  This next IP and port is the what the agent will listen to \*<br />
 \*    for pcap requests from the receiver                      \*<br />
 \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*<br />
-Enter ip address to listen for requests on: 172.31.17.40<br />
+Enter ip address to listen for requests on: <br />
 Enter port to listen for requests on: [10010]<br />
+**_Enter the IP and port for where the agent will listen to PCAP requests from the receiver.  In most cases, this will likely be the management IP of the sensor_**<br />
+<hr>
 Enter number of threads to process requests: [4]<br />
+**_Enter the number of concurrent PCAP requests a sensor can process at once_**
